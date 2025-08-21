@@ -1,0 +1,18 @@
+<h1 class="text-center my-4">Booking Details</h1>
+
+<div *ngFor="let v of repository.bookedvehicles" class="container">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <p><strong>Vehicle No:</strong> {{ v.vehicleNo }}</p>
+      <p><strong>Status:</strong> {{ v.status }}</p>
+      <p><strong>Model:</strong> {{ v.model }}</p>
+      <p><strong>Price per Km:</strong> ₹{{ v.pricePerKm }}</p>
+      <p><strong>Seater:</strong> {{ v.seater }}</p>
+      <p><strong>Category:</strong> {{ v.category }}</p>
+    </div>
+  </div>
+  <button (click)="removeVehicle(v.id)" routerLink="/store">
+    remove this vehicle
+  </button>
+  <button routerLink="/bookingform">confirm this vehicle</button>
+</div>

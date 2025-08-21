@@ -1,0 +1,62 @@
+<form
+  #myForm="ngForm"
+  (ngSubmit)="onSubmit(myForm)"
+  class="p-4 border rounded bg-light"
+  novalidate
+>
+  <div class="mb-3">
+    <label class="form-label">Vehicle No:</label>
+    <input
+      name="vehicleno"
+      [(ngModel)]="vehicle.vehicleNo"
+      class="form-control"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status:</label>
+    <input
+      name="vehiclestatus"
+      [(ngModel)]="vehicle.status"
+      class="form-control"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Model:</label>
+    <input
+      name="vehiclemodel"
+      [(ngModel)]="vehicle.model"
+      class="form-control"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Price per Km:</label>
+    <input
+      name="vehiclepriceperkm"
+      [(ngModel)]="vehicle.pricePerKm"
+      class="form-control"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Seater:</label>
+    <input
+      name="vehicleseater"
+      [(ngModel)]="vehicle.seater"
+      class="form-control"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Category:</label>
+    <input
+      name="vehiclecategory"
+      [(ngModel)]="vehicle.category"
+      class="form-select"
+    />
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>

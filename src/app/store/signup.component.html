@@ -1,0 +1,62 @@
+<form
+  (ngSubmit)="onSignup()"
+  class="p-4 rounded bg-light shadow"
+  style="max-width: 500px; margin: auto"
+>
+  <h3 class="mb-4 text-center">Signup</h3>
+
+  <div class="mb-3">
+    <label for="name" class="form-label">DriverName</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      [(ngModel)]="driver.name"
+      required
+      class="form-control"
+      placeholder="Enter your name"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      [(ngModel)]="driver.email"
+      required
+      class="form-control"
+      placeholder="Enter your email"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label for="phone" class="form-label">Phone</label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      [(ngModel)]="driver.phone"
+      required
+      class="form-control"
+      placeholder="Enter your phone number"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      [(ngModel)]="driver.password"
+      required
+      class="form-control"
+      placeholder="Enter your password"
+    />
+  </div>
+
+  <button type="submit" class="btn btn-teal w-100">Signup</button>
+</form>
+<button routerLink="/login">go to login page</button>

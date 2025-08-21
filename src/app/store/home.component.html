@@ -1,0 +1,90 @@
+<div class="container-fluid p-0">
+  <!-- Sticky Navbar -->
+
+  <nav
+    class="navbar navbar-expand-lg navbar-dark bg-dark px-4 fixed-top shadow-sm"
+  >
+    <a class="navbar-brand fw-bold text-uppercase" href="#">FleetX</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a routerLink="/home" routerLinkActive="active" class="nav-link"
+            >Home</a
+          >
+        </li>
+        <li class="nav-item">
+          <a routerLink="/fleet" routerLinkActive="active" class="nav-link"
+            >Fleet Manager</a
+          >
+        </li>
+        <li class="nav-item">
+          <a routerLink="/auth" routerLinkActive="active" class="nav-link"
+            >Login
+          </a>
+          <a routerLink="/auth" routerLinkActive="active" class="nav-link"
+            >Sign Up</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Content Section -->
+  <div class="bg-light mt-5 pt-5">
+    <button (click)="checkBooked()">my booking</button>
+    <div class="container">
+      <h2 class="mb-4 text-center text-primary">Fleet Vehicles</h2>
+      <div class="row">
+        <div *ngFor="let vehicle of Vehicles" class="col-md-6 col-lg-4 mb-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <h5 class="card-title text-dark">
+                Vehicle #{{ vehicle.vehicleNo }}
+              </h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                  <strong>Status:</strong> {{ vehicle.status }}
+                </li>
+                <li class="list-group-item">
+                  <strong>Model:</strong> {{ vehicle.model }}
+                </li>
+                <li class="list-group-item">
+                  <strong>Price/Km:</strong> ₹{{ vehicle.pricePerKm }}
+                </li>
+                <li class="list-group-item">
+                  <strong>Seater:</strong> {{ vehicle.seater }}
+                </li>
+                <li class="list-group-item">
+                  <strong>Category:</strong> {{ vehicle.category | uppercase }}
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer bg-white text-end">
+              <div class="card-footer bg-white text-end">
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="AddVehicleToCart(vehicle)"
+                  routerLinkActive="router-link-active"
+                  [disabled]="bookedVechileOrNot()"
+                >
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
